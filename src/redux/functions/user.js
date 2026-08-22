@@ -46,10 +46,8 @@ export const signOutUser = async () => {
   }
 };
 
-export const getProfileData = async () => {
+const getUserProfileById = async (userId) => {
   try {
-    const userId = auth()?.currentUser?.uid;
-
     if (!userId) {
       throw new Error('Invalid query');
     }
@@ -60,11 +58,20 @@ export const getProfileData = async () => {
       throw new Error('No user info');
     }
 
-    store.dispatch(actions.user.getProfileData(doc.data()));
+    store.dispatch(actions.user.getViewedUserProfileData(doc.data()));
 
     return true;
   } catch (err) {
     errors.setError(err);
     return err;
   }
+};
+
+export const getProfileData = async () => {
+  const userId = auth()?.currentUser?.uid;
+  return getUserProfileById(userId);
+};
+
+export const getUserInfoById = async (userId) => {
+  return getUserProfileById(userId);
 };

@@ -11,9 +11,13 @@ const UsersItem = ({ id, name, email }) => {
         <Link to={`/items-by-user/${email}`} className="d-block">
           See items by this user
         </Link>
-        <Link to={`/items-by-user-uid/${id}`}>
+        <Link to={`/items-by-user-uid/${id}`} className="d-block">
           See items by this user id
         </Link>
+        <Link to={`/user/${id}`} className="d-block">
+          See user page
+        </Link>
+
       </div>
     </div>
   );

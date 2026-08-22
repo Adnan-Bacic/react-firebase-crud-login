@@ -31,3 +31,10 @@ export const getProfileData = (profileData) => {
     payloadProfileData: profileData,
   };
 };
+
+export const getViewedUserProfileData = (profileData) => {
+  return {
+    type: types.GET_VIEWED_USER_PROFILE_DATA,
+    payloadProfileData: profileData,
+  };
+};

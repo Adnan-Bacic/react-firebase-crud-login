@@ -15,11 +15,12 @@ import NotFound from './static/NotFound';
 
 import Profile from './user/Profile';
 import Users from './user/Users';
+import User from './user/User';
 import UsersItem from './user/UsersItem';
 
 export {
   Login, Register,
   Items, ItemsByUser, ItemsByUserUid, StartPage, AddItem, DeleteItem, EditItem, Item,
   About, NotFound,
-  Profile, Users, UsersItem,
+  Profile, Users, User, UsersItem,
 };

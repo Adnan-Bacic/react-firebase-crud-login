@@ -30,7 +30,7 @@ const Router = () => {
     { path: '/about', component: Pages.About, exact: true },
     { path: '/profile', component: Pages.Profile, exact: true },
     { path: '/users', component: Pages.Users, exact: true },
-    { path: '/user/:id', component: Pages.UsersItem },
+    { path: '/user/:id', component: Pages.User },
     { path: '/items-by-user/:email', component: Pages.ItemsByUser },
     { path: '/items-by-user-uid/:uid', component: Pages.ItemsByUserUid },
     { path: '*', component: Pages.NotFound },
