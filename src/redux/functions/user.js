@@ -58,9 +58,7 @@ const getUserProfileById = async (userId) => {
       throw new Error('No user info');
     }
 
-    store.dispatch(actions.user.getViewedUserProfileData(doc.data()));
-
-    return true;
+    return doc.data();
   } catch (err) {
     errors.setError(err);
     return err;
@@ -68,10 +66,26 @@ const getUserProfileById = async (userId) => {
 };
 
 export const getProfileData = async () => {
-  const userId = auth()?.currentUser?.uid;
-  return getUserProfileById(userId);
+  try {
+    const userId = auth()?.currentUser?.uid;
+    const profileData = await getUserProfileById(userId);
+
+    store.dispatch(actions.user.getProfileData(profileData));
+    return true;
+  } catch (err) {
+    errors.setError(err);
+    return err;
+  }
 };
 
 export const getUserInfoById = async (userId) => {
-  return getUserProfileById(userId);
+  try {
+    const profileData = await getUserProfileById(userId);
+
+    store.dispatch(actions.user.getViewedUserProfileData(profileData));
+    return true;
+  } catch (err) {
+    errors.setError(err);
+    return err;
+  }
 };
