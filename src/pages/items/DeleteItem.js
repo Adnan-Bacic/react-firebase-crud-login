@@ -10,7 +10,7 @@ const DeleteItem = ({ id, createdBy }) => {
 
   return (
     <form onSubmit={deleteHandler}>
-      <button type="submit" className="btn btn-danger btn-block">Delete</button>
+      <button type="submit" className="btn btn-danger w-100">Delete</button>
     </form>
   );
 };

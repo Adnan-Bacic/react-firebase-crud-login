@@ -33,15 +33,15 @@ const Login = () => {
         <div className="col-12">
           <h1>Login</h1>
           <form onSubmit={submitHandler}>
-            <div className="form-group">
-              <label htmlFor="email">E-mail</label>
+            <div className="mb-3">
+              <label className="form-label" htmlFor="email">E-mail</label>
               <input type="email" name="email" onChange={onChangeHandler} className="form-control" id="email" />
             </div>
-            <div className="form-group">
-              <label htmlFor="password">Password</label>
+            <div className="mb-3">
+              <label className="form-label" htmlFor="password">Password</label>
               <input type="password" name="password" onChange={onChangeHandler} className="form-control" id="password" />
             </div>
-            <button type="submit" className="btn btn-primary btn-block">Login</button>
+            <button type="submit" className="btn btn-primary w-100">Login</button>
           </form>
         </div>
       </div>

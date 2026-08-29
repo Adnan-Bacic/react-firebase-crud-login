@@ -16,15 +16,15 @@ const Navbar = () => {
 
   return (
     <header>
-      <nav className="navbar navbar-expand-lg navbar-dark bg-dark mb-3" id="navbar">
+      <nav className="navbar navbar-expand-lg bg-dark mb-3" data-bs-theme="dark" id="navbar">
         <div className="container-fluid">
           <Link to="/" className="navbar-brand">React Firebase</Link>
-          <button className="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+          <button className="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
             <span className="navbar-toggler-icon" />
           </button>
           <div className="collapse navbar-collapse" id="navbarSupportedContent">
-            <ul className="navbar-nav ml-auto">
-              <li className="nav-item text-light my-auto mr-2 font-weight-bold">
+            <ul className="navbar-nav ms-auto">
+              <li className="nav-item text-light my-auto me-2 fw-bold">
                 {user.userData && (
                   <>
                     {`Email: ${user.userData.email}`}
@@ -53,7 +53,7 @@ const Navbar = () => {
                 </>
               )}
               {user.userData && (
-                <li className="nav-item text-light my-auto mr-2">
+                <li className="nav-item text-light my-auto me-2">
                   <form onSubmit={signOutHandler}>
                     <button type="submit" className="btn btn-outline-danger">Log out</button>
                   </form>

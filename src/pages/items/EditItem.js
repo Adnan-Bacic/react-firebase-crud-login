@@ -53,7 +53,7 @@ const EditItem = () => {
         <div className="container">
           <div className="row">
             <div className="col-12 mx-auto">
-              <div className="jumbotron mt-3">
+              <div className="bg-body-tertiary mt-3 p-5 rounded-3">
                 <h1 className="display-4">{items.singleItem?.title}</h1>
                 <p className="lead">{items.singleItem?.subtitle}</p>
                 <hr />
@@ -81,19 +81,19 @@ const EditItem = () => {
             <div className="col-12 mx-auto">
               <h1>Edit item</h1>
               <form onSubmit={submitHandler}>
-                <div className="form-group">
-                  <label htmlFor="title">Title</label>
+                <div className="mb-3">
+                  <label className="form-label" htmlFor="title">Title</label>
                   <input type="text" name="title" value={specificItem?.title} onChange={onChangeHandler} className="form-control" id="title" />
                 </div>
-                <div className="form-group">
-                  <label htmlFor="subtitle">Subtitle</label>
+                <div className="mb-3">
+                  <label className="form-label" htmlFor="subtitle">Subtitle</label>
                   <input type="text" name="subtitle" value={specificItem?.subtitle} onChange={onChangeHandler} className="form-control" id="subtitle" />
                 </div>
-                <div className="form-group">
-                  <label htmlFor="body">Body</label>
+                <div className="mb-3">
+                  <label className="form-label" htmlFor="body">Body</label>
                   <input type="text" name="body" value={specificItem?.body} onChange={onChangeHandler} className="form-control" id="body" />
                 </div>
-                <button type="submit" className="btn btn-primary btn-block">Submit</button>
+                <button type="submit" className="btn btn-primary w-100">Submit</button>
                 <p className="lead">
                   <Link to="/">Go back to frontpage</Link>
                 </p>
