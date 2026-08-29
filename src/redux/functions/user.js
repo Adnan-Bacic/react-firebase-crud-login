@@ -81,8 +81,12 @@ export const getProfileData = async () => {
 export const getUserInfoById = async (userId) => {
   try {
     const profileData = await getUserProfileById(userId);
+    const data = {
+      ...profileData,
+      uid: userId,
+    };
 
-    store.dispatch(actions.user.getViewedUserProfileData(profileData));
+    store.dispatch(actions.user.getViewedUserProfileData(data));
     return true;
   } catch (err) {
     errors.setError(err);

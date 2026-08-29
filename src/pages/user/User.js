@@ -35,6 +35,7 @@ const User = () => {
             <div className='col-12'>
               <h2>{viewedUser.profileData.name}</h2>
               <p>{viewedUser.profileData.email}</p>
+              <p>{`Uid: ${viewedUser.profileData.uid}`}</p>
             </div>
           </div>
         </div>
