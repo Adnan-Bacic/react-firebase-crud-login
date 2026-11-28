@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { useSelector } from 'react-redux';
 import { Link, useParams } from 'react-router-dom';
 import * as functions from '../../redux/functions';
-import { Spinner, LineContainer } from '../../components';
+import { Spinner, LineContainer, Error } from '../../components';
 
 const EditItem = () => {
   const [specificItem, setSpecificItem] = useState({
@@ -12,6 +12,7 @@ const EditItem = () => {
   });
 
   const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState(null);
 
   const items = useSelector((state) => { return state.items; });
   const user = useSelector((state) => { return state.user; });
@@ -21,9 +22,14 @@ const EditItem = () => {
   useEffect(() => {
     const getOneItem = async () => {
       setIsLoading(true);
+      setError(null);
 
-      const res = await functions.items.getSingleItem(params.id);
-      setSpecificItem(res);
+      try {
+        const res = await functions.items.getSingleItem(params.id);
+        setSpecificItem(res);
+      } catch (err) {
+        setError(err);
+      }
 
       setIsLoading(false);
     };
@@ -40,12 +46,31 @@ const EditItem = () => {
 
   const submitHandler = async (e) => {
     e.preventDefault();
+    setError(null);
 
-    await functions.items.editItem(params.id, specificItem.title, specificItem.subtitle, specificItem.body, user.userData.email);
+    try {
+      await functions.items.editItem(params.id, specificItem.title, specificItem.subtitle, specificItem.body, user.userData.email);
+    } catch (err) {
+      setError(err);
+    }
   };
 
   return (
     <>
+      {error && (
+        <div className="container">
+          <div className="row">
+            <div className="col-12">
+              <Error
+                error={error}
+                onClose={() => {
+                  setError(null);
+                }}
+              />
+            </div>
+          </div>
+        </div>
+      )}
       {isLoading && (
         <Spinner />
       )}

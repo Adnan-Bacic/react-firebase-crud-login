@@ -1,10 +1,11 @@
 import React, { useEffect, useState } from 'react';
 import { useSelector } from 'react-redux';
 import * as functions from '../../redux/functions';
-import { Spinner, LineContainer } from '../../components';
+import { Spinner, LineContainer, Error } from '../../components';
 
 const Profile = () => {
   const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState(null);
 
   const user = useSelector((state) => { return state.user; });
 
@@ -15,8 +16,13 @@ const Profile = () => {
       }
 
       setIsLoading(true);
+      setError(null);
 
-      await functions.user.getProfileData();
+      try {
+        await functions.user.getProfileData();
+      } catch (err) {
+        setError(err);
+      }
 
       setIsLoading(false);
     };
@@ -34,6 +40,20 @@ const Profile = () => {
         </div>
       </div>
       <LineContainer />
+      {error && (
+        <div className="container">
+          <div className="row">
+            <div className="col-12">
+              <Error
+                error={error}
+                onClose={() => {
+                  setError(null);
+                }}
+              />
+            </div>
+          </div>
+        </div>
+      )}
       {isLoading && (
         <Spinner />
       )}

@@ -3,18 +3,24 @@ import { useSelector } from 'react-redux';
 import Item from './Item';
 import AddItem from './AddItem';
 import * as functions from '../../redux/functions';
-import { Spinner, LineContainer } from '../../components';
+import { Spinner, LineContainer, Error } from '../../components';
 
 const Items = () => {
   const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState(null);
 
   const items = useSelector((state) => { return state.items; });
 
   useEffect(() => {
     const getFirebaseData = async () => {
       setIsLoading(true);
+      setError(null);
 
-      await functions.items.getAllItems();
+      try {
+        await functions.items.getAllItems();
+      } catch (err) {
+        setError(err);
+      }
 
       setIsLoading(false);
     };
@@ -33,6 +39,20 @@ const Items = () => {
       </div>
       <AddItem />
       <LineContainer />
+      {error && (
+        <div className="container">
+          <div className="row">
+            <div className="col-12">
+              <Error
+                error={error}
+                onClose={() => {
+                  setError(null);
+                }}
+              />
+            </div>
+          </div>
+        </div>
+      )}
       {isLoading && (
         <Spinner />
       )}

@@ -2,10 +2,11 @@ import React, { useEffect, useState } from 'react';
 import { useSelector } from 'react-redux';
 import { useParams } from 'react-router-dom';
 import * as functions from '../../redux/functions';
-import { Spinner, LineContainer } from '../../components';
+import { Spinner, LineContainer, Error } from '../../components';
 
 const ItemsByUser = () => {
   const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState(null);
   const users = useSelector((state) => { return state.users; });
 
   const params = useParams();
@@ -13,8 +14,13 @@ const ItemsByUser = () => {
   useEffect(() => {
     const getItemsByUserUid = async () => {
       setIsLoading(true);
+      setError(null);
 
-      await functions.users.getAllItemsByUserUid(params.uid);
+      try {
+        await functions.users.getAllItemsByUserUid(params.uid);
+      } catch (err) {
+        setError(err);
+      }
 
       setIsLoading(false);
     };
@@ -32,6 +38,20 @@ const ItemsByUser = () => {
         </div>
       </div>
       <LineContainer />
+      {error && (
+        <div className="container">
+          <div className="row">
+            <div className="col-12">
+              <Error
+                error={error}
+                onClose={() => {
+                  setError(null);
+                }}
+              />
+            </div>
+          </div>
+        </div>
+      )}
       {isLoading && (
         <Spinner />
       )}

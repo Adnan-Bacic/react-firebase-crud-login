@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useSelector } from 'react-redux';
 import * as functions from '../../redux/functions';
-import { Spinner } from '../../components';
+import { Spinner, Error } from '../../components';
 
 const AddItem = () => {
   const [values, setValues] = useState({
@@ -9,6 +9,8 @@ const AddItem = () => {
     subtitle: '',
     body: '',
   });
+
+  const [error, setError] = useState(null);
 
   const user = useSelector((state) => { return state.user; });
 
@@ -21,13 +23,33 @@ const AddItem = () => {
 
   const submitHandler = async (e) => {
     e.preventDefault();
-    await functions.items.addItem(values.title, values.subtitle, values.body, user.userData.email, user.userData.uid);
+    setError(null);
+
+    try {
+      await functions.items.addItem(values.title, values.subtitle, values.body, user.userData.email, user.userData.uid);
+    } catch (err) {
+      setError(err);
+    }
   };
 
   return (
     <>
       {!user.userData && (
         <Spinner />
+      )}
+      {error && (
+        <div className="container">
+          <div className="row">
+            <div className="col-12">
+              <Error
+                error={error}
+                onClose={() => {
+                  setError(null);
+                }}
+              />
+            </div>
+          </div>
+        </div>
       )}
       {user?.userData && (
         <div className="container">

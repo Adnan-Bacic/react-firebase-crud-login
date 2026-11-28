@@ -1,9 +1,11 @@
 import React, { useState } from 'react';
 import { useHistory } from 'react-router-dom';
 import * as functions from '../../redux/functions';
+import { Error } from '../../components';
 
 const Register = () => {
   const [userInfo, setUserInfo] = useState(null);
+  const [error, setError] = useState(null);
 
   const history = useHistory();
 
@@ -20,9 +22,12 @@ const Register = () => {
 
   const submitHandler = async (e) => {
     e.preventDefault();
-    const res = await functions.user.registerUser(userInfo.email, userInfo.password, userInfo.name);
-    if (res === true) {
+    setError(null);
+    try {
+      await functions.user.registerUser(userInfo.email, userInfo.password, userInfo.name);
       history.push('/');
+    } catch (err) {
+      setError(err);
     }
   };
 
@@ -30,6 +35,12 @@ const Register = () => {
     <div className="container">
       <div className="row">
         <div className="col-12">
+          <Error
+            error={error}
+            onClose={() => {
+              setError(null);
+            }}
+          />
           <h1>Register</h1>
           <form onSubmit={submitHandler}>
             <div className="mb-3">
